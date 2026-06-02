@@ -1,0 +1,28 @@
+<section class="status" [class.status--finished]="!!state().winner">
+  <div>
+    <p class="status__eyebrow">Stav hry</p>
+
+    @if (state().winner === 'player') {
+      <h2>Vyhrali ste</h2>
+    } @else if (state().winner === 'computer') {
+      <h2>Vyhral počítač</h2>
+    } @else if (state().turn === 'player') {
+      <h2>Ste na ťahu</h2>
+    } @else {
+      <h2>Počítač strieľa</h2>
+    }
+
+    <p class="status__message">{{ state().lastMessage }}</p>
+  </div>
+
+  <div class="status__stats" aria-label="Zostávajúce lodné polia">
+    <div>
+      <span>Vaše polia lodí</span>
+      <strong>{{ playerShipsLeft() }}</strong>
+    </div>
+    <div>
+      <span>Polia lodí počítača</span>
+      <strong>{{ computerShipsLeft() }}</strong>
+    </div>
+  </div>
+</section>

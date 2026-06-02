@@ -1,0 +1,38 @@
+<section class="game">
+  <header class="hero">
+    <div>
+      <p class="hero__eyebrow">Angular Battleships</p>
+      <h1>Lode proti počítaču</h1>
+      <p class="hero__text">
+        Klikajte na plochu počítača. Po každom vašom ťahu počítač náhodne vystrelí
+        na ešte neodhalené políčko.
+      </p>
+    </div>
+
+    <button type="button" class="hero__button" (click)="gameService.newGame()">
+      Nová hra
+    </button>
+  </header>
+
+  <app-game-status
+    [state]="gameService.state()"
+    [playerShipsLeft]="gameService.playerShipsLeft()"
+    [computerShipsLeft]="gameService.computerShipsLeft()"
+  />
+
+  <div class="boards">
+    <app-board
+      title="Vaša plocha"
+      [board]="gameService.state().player.board"
+      [revealShips]="true"
+    />
+
+    <app-board
+      title="Plocha počítača"
+      [board]="gameService.state().computer.board"
+      [isTarget]="true"
+      [disabled]="gameService.state().turn !== 'player' || !!gameService.state().winner"
+      (cellSelected)="shoot($event)"
+    />
+  </div>
+</section>

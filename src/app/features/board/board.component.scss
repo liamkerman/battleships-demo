@@ -1,0 +1,46 @@
+.board-card {
+  width: min(100%, calc((100dvh - 11.5rem) * 0.9), 31rem);
+  min-width: 0;
+  padding: clamp(0.45rem, 1.4vmin, 0.9rem);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: clamp(0.85rem, 2vmin, 1.25rem);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 14px 34px rgba(30, 41, 59, 0.09);
+  backdrop-filter: blur(14px);
+}
+
+.board-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: clamp(0.4rem, 1.2vmin, 0.7rem);
+}
+
+h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(0.85rem, 2vmin, 1.15rem);
+}
+
+.board-card__badge {
+  padding: 0.24rem 0.5rem;
+  border-radius: 999px;
+  color: #1d4ed8;
+  background: #dbeafe;
+  font-size: clamp(0.58rem, 1.3vmin, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.board-card__badge--muted {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(0.12rem, 0.45vmin, 0.32rem);
+}

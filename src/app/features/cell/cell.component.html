@@ -1,0 +1,19 @@
+<button
+  type="button"
+  class="cell"
+  [class.cell--ship]="revealShips() && cell().hasShip && !cell().isRevealed"
+  [class.cell--hit]="cell().isHit"
+  [class.cell--miss]="cell().isRevealed && !cell().isHit"
+  [class.cell--clickable]="isClickable()"
+  [attr.aria-label]="label()"
+  [disabled]="!isClickable()"
+  (click)="selectCell()"
+>
+  @if (cell().isHit) {
+    <span class="cell__mark">×</span>
+  } @else if (cell().isRevealed) {
+    <span class="cell__mark">•</span>
+  } @else if (revealShips() && cell().hasShip) {
+    <span class="cell__ship"></span>
+  }
+</button>

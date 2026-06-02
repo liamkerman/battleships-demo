@@ -1,0 +1,24 @@
+<section class="board-card">
+  <div class="board-card__header">
+    <h2>{{ title() }}</h2>
+
+    @if (isTarget()) {
+      <span class="board-card__badge">Cieľ</span>
+    } @else {
+      <span class="board-card__badge board-card__badge--muted">Vaša flotila</span>
+    }
+  </div>
+
+  <div class="board" role="grid" [attr.aria-label]="title()">
+    @for (row of board().cells; track $index) {
+      @for (cell of row; track cell.row + '-' + cell.col) {
+        <app-cell
+          [cell]="cell"
+          [revealShips]="revealShips()"
+          [clickable]="isCellClickable(cell)"
+          (cellSelected)="selectCell($event)"
+        />
+      }
+    }
+  </div>
+</section>
